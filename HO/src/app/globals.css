@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0614;
+  --surface: #140c26;
+  --pink: #ff2e93;
+  --cyan: #19e3ff;
+  --purple: #8a3ffc;
+  --sunset-orange: #ff8a3d;
+  --text: #f3eefc;
+  --muted: #a99fc4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+}
+
+.hud-panel {
+  position: relative;
+  background-color: rgba(20, 12, 38, 0.88);
+  border: 1px solid rgba(25, 227, 255, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.hud-panel::before,
+.hud-panel::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.hud-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--cyan);
+  border-left: 2px solid var(--cyan);
+}
+
+.hud-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--pink);
+  border-right: 2px solid var(--pink);
+}
+
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@keyframes neon-flicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    text-shadow:
+      0 0 12px rgba(255, 46, 147, 0.65),
+      0 0 28px rgba(138, 63, 252, 0.45);
+    opacity: 1;
+  }
+  20%,
+  24%,
+  55% {
+    text-shadow: none;
+    opacity: 0.92;
+  }
+}
+
+.neon-title {
+  animation: neon-flicker 6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scanlines {
+    background-image: none;
+  }
+
+  .neon-title {
+    animation: none;
+    text-shadow:
+      0 0 12px rgba(255, 46, 147, 0.65),
+      0 0 28px rgba(138, 63, 252, 0.45);
+  }
+}
